@@ -1,4 +1,20 @@
-// generatePitchTable.ts
+/**
+ * Maintenance Utility: Generate Pitch Table
+ * 
+ * This script regenerates src/lib/pitchTable.json with pitch-to-step mappings
+ * for all supported notes with accidentals (naturals, sharps, flats, quarter-tones).
+ * 
+ * Usage:
+ *   npx ts-node -P tsconfig.cli.json scripts/generatePitchTable.ts
+ * 
+ * Output:
+ *   Writes to src/lib/pitchTable.json (overwrites existing)
+ * 
+ * When to run:
+ *   - After modifying accidental definitions or pitch mappings
+ *   - If you need to extend the octave range or add new pitch classes
+ */
+
 import fs from "fs";
 
 const letters = ["C", "D", "E", "F", "G", "A", "B"];
@@ -71,5 +87,5 @@ for (let octave = 0; octave <= 8; octave++) {
 }
 
 // Save JSON
-fs.writeFileSync("./pitchTable_pcStep.json", JSON.stringify(table, null, 2));
-console.log("✅ pitchTable_pcStep.json generated successfully");
+fs.writeFileSync("./src/lib/pitchTable.json", JSON.stringify(table, null, 2));
+console.log("✅ src/lib/pitchTable.json generated successfully");

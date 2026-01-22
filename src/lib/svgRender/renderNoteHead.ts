@@ -5,6 +5,12 @@ import {
   pitchNameToStepWithClef,
   pitchNameToAccidental,
   ACCIDENTAL_BASE_X,
+  ACCIDENTAL_GLYPH_DX,
+  ACCIDENTAL_GLYPH_DY,
+  ACCIDENTAL_GLYPH_FONT_SIZE,
+  NOTEHEAD_RX,
+  NOTEHEAD_RY,
+  LEDGER_LINE_OFFSET,
 } from "@/lib/layout";
 
 // Unicode-based accidental glyphs with layout tweaks
@@ -12,15 +18,15 @@ const accidentalLayout: Record<
   string,
   { glyph: string; dx: number; dy: number; fontSize: number }
 > = {
-  "quarter-flat":        { glyph: "𝄭", dx: -17, dy: 0, fontSize: 35 },
-  "flat":                { glyph: "♭", dx: -17, dy: 0, fontSize: 35 },
-  "three-quarter-flat":  { glyph: "𝄬", dx: -17, dy: 0, fontSize: 35 },
-  "half-flat":           { glyph: "𝄯", dx: -17, dy: 0, fontSize: 35 },
-  "natural":             { glyph: "♮", dx: -17, dy: 0, fontSize: 35 },
-  "half-sharp":          { glyph: "𝄮", dx: -17, dy: 0, fontSize: 35 },
-  "quarter-sharp":       { glyph: "𝄱", dx: -17, dy: 0, fontSize: 35 },
-  "sharp":               { glyph: "♯", dx: -17, dy: 0, fontSize: 35 },
-  "three-quarter-sharp": { glyph: "𝄰", dx: -17, dy: 0, fontSize: 35 },
+  "quarter-flat":        { glyph: "𝄭", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "flat":                { glyph: "♭", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "three-quarter-flat":  { glyph: "𝄬", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "half-flat":           { glyph: "𝄯", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "natural":             { glyph: "♮", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "half-sharp":          { glyph: "𝄮", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "quarter-sharp":       { glyph: "𝄱", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "sharp":               { glyph: "♯", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
+  "three-quarter-sharp": { glyph: "𝄰", dx: ACCIDENTAL_GLYPH_DX, dy: ACCIDENTAL_GLYPH_DY, fontSize: ACCIDENTAL_GLYPH_FONT_SIZE },
 };
 
 /**
@@ -65,9 +71,9 @@ export function renderNoteHeadFragment({
   // Ledger lines
   for (let i = 0; i < ledgerLines.length; ++i) {
     const yLine = ledgerLines[i];
-    svg += `<line x1="${x - 12}" x2="${x + 12}" y1="${yLine}" y2="${yLine}" stroke="black" stroke-width="1"/>`;
+    svg += `<line x1="${x - LEDGER_LINE_OFFSET}" x2="${x + LEDGER_LINE_OFFSET}" y1="${yLine}" y2="${yLine}" stroke="black" stroke-width="1"/>`;
   }
   // Notehead (ensure visible, add stroke="none", tweak rx/ry)
-  svg += `<ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="#111" stroke="none"/>`;
+  svg += `<ellipse cx="${x}" cy="${y}" rx="${NOTEHEAD_RX}" ry="${NOTEHEAD_RY}" fill="#111" stroke="none"/>`;
   return svg;
 }

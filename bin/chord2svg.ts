@@ -4,7 +4,7 @@ import path from "path";
 import { renderChordSVG } from "@/lib/svgRender/renderChord";
 import { computeAccidentalOffsets } from "@/lib/checkAccidentalCollisions";
 import { computeXPositions } from "@/lib/checkNoteCollisions";
-import { ACCIDENTAL_BASE_X, ACCIDENTAL_LEFT_OFFSET } from "@/lib/layout";
+import { ACCIDENTAL_BASE_X, ACCIDENTAL_LEFT_OFFSET, CLEF_DETECT_BASS_THRESHOLD, CLEF_DETECT_ALTO_THRESHOLD, FALLBACK_X_POSITION, SVG_WIDTH } from "@/lib/layout";
 
 // === Prepare output folder ===
 const OUTPUT_DIR = path.resolve("./outputs");
@@ -21,8 +21,8 @@ function detectClef(pitches: string[]): "treble" | "bass" | "alto" {
     return entry ? entry.midicent : 6000;
   });
   const avg = midicents.reduce((a, b) => a + b, 0) / midicents.length;
-  if (avg < 5200) return "bass";
-  if (avg < 6500) return "alto";
+  if (avg < CLEF_DETECT_BASS_THRESHOLD) return "bass";
+  if (avg < CLEF_DETECT_ALTO_THRESHOLD) return "alto";
   return "treble";
 }
 
@@ -39,8 +39,8 @@ function generateChordSVG(notes: string[], clef?: string): string {
 
   const chordData = notes.map((pitch) => ({
     pitch,
-    noteX: notePositions.find((n) => n.pitch === pitch)?.x ?? 90,
-    accX: accidentalPositions.find((a) => a.pitch === pitch)?.accX ?? 90,
+    noteX: notePositions.find((n) => n.pitch === pitch)?.x ?? FALLBACK_X_POSITION,
+    accX: accidentalPositions.find((a) => a.pitch === pitch)?.accX ?? FALLBACK_X_POSITION,
   }));
 
   // ✅ Use the exact same renderer as web
@@ -48,7 +48,7 @@ function generateChordSVG(notes: string[], clef?: string): string {
     clef: chosenClef,
     notes: chordData,
     x: 0,
-    width: 200,
+    width: SVG_WIDTH,
   });
 
   return svgMarkup;

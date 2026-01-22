@@ -1,13 +1,25 @@
 {
   "name": "chord2svg",
   "version": "0.1.0",
-  "private": true,
+  "description": "Algorithmic music notation system for generating chords in staff notation as SVG",
+  "author": "Carlos Mauro <carlos@cmgsolutions.io>",
+  "license": "MIT",
+  "keywords": ["music", "notation", "svg", "chord", "engraving", "staff", "music-composition", "algorithmic"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CMGsolutions/chord2svg.git"
+  },
+  "homepage": "https://github.com/CMGsolutions/chord2svg#readme",
+  "bugs": {
+    "url": "https://github.com/CMGsolutions/chord2svg/issues"
+  },
+  "private": false,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "cli": "ts-node -P tsconfig.cli.json -r tsconfig-paths/register ./cli/chord2svg.ts"
+    "cli": "ts-node -P tsconfig.cli.json -r tsconfig-paths/register ./bin/chord2svg.ts"
   },
   "dependencies": {
     "next": "15.5.2",

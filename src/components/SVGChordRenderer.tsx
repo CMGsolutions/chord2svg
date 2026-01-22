@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { renderChordSVG } from "@/lib/svgRender/renderChord";
 import { computeXPositions } from "@/lib/checkNoteCollisions";
 import { computeAccidentalOffsets } from "@/lib/checkAccidentalCollisions";
-import { ACCIDENTAL_BASE_X, ACCIDENTAL_LEFT_OFFSET } from "@/lib/layout";
+import { ACCIDENTAL_BASE_X, ACCIDENTAL_LEFT_OFFSET, SVG_CONTAINER_SIZE, DEFAULT_SCALE } from "@/lib/layout";
 
 interface SVGChordRendererProps {
   notes: string[];
@@ -16,7 +16,7 @@ interface SVGChordRendererProps {
 const SVGChordRenderer: React.FC<SVGChordRendererProps> = ({
   notes,
   clef,
-  scale = 1,
+  scale = DEFAULT_SCALE,
   onSVGReady,
 }) => {
   const notePositions = computeXPositions(notes);
@@ -45,8 +45,8 @@ const SVGChordRenderer: React.FC<SVGChordRendererProps> = ({
       style={{
         transform: `scale(${scale})`,
         transformOrigin: "top left",
-        width: "200px",
-        height: "200px",
+        width: `${SVG_CONTAINER_SIZE}px`,
+        height: `${SVG_CONTAINER_SIZE}px`,
       }}
       dangerouslySetInnerHTML={{ __html: svgMarkup }}
     />

@@ -1,181 +1,237 @@
-# 🎼 Chord2SVG
-### by **Carlos Mauro @ CMG Solutions**
+# Chord2SVG
 
-**Chord2SVG** is a high-efficiency, algorithmic system for generating chords in **staff notation** using SVG rendering.  
-It provides a **consistent**, **automated**, and **optimization-driven** approach to batch music engraving.
+*by Carlos Mauro — CMG Solutions*
 
-By directly computing optimal notehead and accidental positions through mathematical and recursive layout logic, **Chord2SVG** achieves engraving-level precision at a fraction of the complexity — ideal for composers, developers, or researchers who want consistent notation output without relying on heavyweight GUI-based software.
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)]() [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)]()
 
----
+A high-efficiency, algorithmic system for generating chords in staff notation as SVG. Designed for batch music engraving, research tools, and programmatic integration without relying on heavyweight GUI-based notation software.
 
-## 🚀 Key Advantages
+## TL;DR
 
-### ⚡ Efficiency Through Optimization
-- Fully algorithmic rendering pipeline with no manual dragging or correction.
-- Iterative collision detection, layout fanning, and recursive backfill passes ensure **compact, visually balanced results**.
-- Optimized for **batch or programmatic generation** — render hundreds of chords with consistent spacing in milliseconds.
+- **Web UI:** `npm run dev` → `http://localhost:3000`
+- **CLI:** `npm run cli -- --input inputs/chords.json`
+- **Pitch format:** `[Note][Accidental][QuartertoneAlteration]{Octave}` (e.g., `C4`, `Bb-4`, `F#+4`)
+- **Output:** SVG files with engraving-level precision and automatic collision handling
 
-### 💡 Independence from Commercial Notation Software
-- No need for Finale, Sibelius, Dorico, or MuseScore.
-- Works purely through **SVG computation**, allowing integration with custom software, websites, or research tools.
-- Enables flexible, code-based control over notation rules and layout aesthetics.
+## Why This Project?
 
----
+- **Algorithmic Precision:** Direct computation of optimal notehead and accidental positions with no manual correction
+- **Batch Generation:** Render hundreds of chords with consistent spacing in milliseconds
+- **Independence:** No need for Finale, Sibelius, Dorico, or MuseScore
+- **Programmatic Control:** Full code-based control over notation rules and layout aesthetics
+- **Integration-Ready:** Works purely through SVG computation for easy integration into custom tools and websites
 
-## 🎵 Core Features
+## Features
 
-### 🎶 Notehead Placement Engine
-- Dynamically adjusts **horizontal offsets** based on vertical step distance.
-- Prevents collisions in dense chords.
-- Works across **treble**, **bass**, and **alto** clefs with accurate staff calibration.
-- Supports **3-column reflow** for secondary collisions in complex cluster chords (e.g. overlapping unisons or stacked seconds).
+### Notehead Placement Engine
+- Multi-pass collision detection with alternating column logic
+- 3-column backcheck for complex cluster chords
+- Accurate staff calibration for treble, bass, and alto clefs
+- Automatic ledger line rendering for notes outside the staff
 
-### ♯ Advanced Accidental Placement
-- **Iterative Fanning Algorithm**
-  - Distributes accidentals leftward in clusters based on vertical proximity (`Δstep < 6`).
-- **Recursive Backpropagation Fill**
-  - Reclaims unused space and tightens layout after fanning.
-  - Prevents over-fanning and preserves consistent optical spacing.
-- **Multi-column Backfill Optimization**
-  - Evaluates all columns from right to left to find the nearest non-colliding position.
+### Advanced Accidental Placement
+- Iterative fanning algorithm for accidental clustering
+- Recursive backfill optimization for space reclamation
+- Multi-column evaluation for optimal positioning
+- Support for sharps, flats, quarter-tones, and three-quarter-tones
 
----
-
-## 🧠 Technical Overview
-
-### Module Breakdown
-| File | Description |
-|------|--------------|
-| `src/lib/checkNoteCollisions.ts` | Computes horizontal notehead offsets and resolves inter-note collisions (multi-pass, 3-column model). |
-| `src/lib/checkAccidentalCollisions.ts` | Determines optimal accidental placement using fanning and recursive backfill logic. |
-| `src/lib/layout.ts` | Defines global constants for spacing, column offset, and staff geometry. |
-| `src/lib/svgRender/renderNoteHead.ts` | Renders noteheads and ledger lines as SVG fragments. |
-| `src/lib/svgRender/renderStaff.ts` | Draws the five-line staff grid. |
-| `src/lib/svgRender/renderClef.ts` | Renders clef symbols using Unicode-based glyphs. |
-| `src/lib/svgRender/renderChord.ts` | Assembles full SVG chord output (staff + clef + notes + accidentals). |
-| `src/components/SVGChordRenderer.tsx` | WebApp bridge — injects CLI rendering logic directly into browser preview. |
-| `src/app/page.tsx` | Web UI with clef selection, test chord visualization, and SVG export. |
+### Multiple Interfaces
+- **Web UI:** Live preview with clef selector and SVG export
+- **CLI:** Batch processing from JSON input files with automatic clef detection
+- **Programmatic API:** Direct integration via React components
 
 ---
 
-## 🧩 Example Usage
+## Quick Start
 
-### 🔹 In the WebApp
-To quickly test and visualize chords:
+### 1. Web UI
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/CMGsolutions/chord2svg.git
-   cd chord2svg
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open the browser:
-   ```bash
-   http://localhost:3000
-   ```
-
-5. In src/app/page.tsx, modify:
-    ```ts
-   const testChordPitches = ["C5", "Bb-4", "A4", "G4", "Db-4", "D#4"];
-   ```
-   Save, and the changes will render live.
-
-
----
-
-## 🧩 Pitch Formatting
-
-All chord note strings, whether entered in the web app or included in CLI JSON files for batch processing, must strictly follow the pitch notation formula:
-
-```
-[PitchClass][Alteration][QuartertoneAlteration]{Octave}
+```bash
+npm install
+npm run dev
+# Open http://localhost:3000
 ```
 
-Each note is written as a single string enclosed in quotes, e.g. `"C4"`, `"Bb4"`, `"F#+4"` — forming arrays such as `["C4", "E4", "G4"]`.
+- Modify `testChordPitches` in `src/app/page.tsx` for live updates
+- Select different clefs from the dropdown
+- Click "Download SVG" to export
 
-**Components:**
-- **PitchClass**: The note letter, always uppercase. One of `A`, `B`, `C`, `D`, `E`, `F`, `G`.
-- **Alteration**: Standard accidental, optional. Use:
-  - `b` for flat
-  - `#` for sharp
-  - (omit for natural)
-- **QuartertoneAlteration**: For quarter-tone accidentals, optional. Use:
-  - `-` for quarter-tone flat (i.e., "half-flat")
-  - `+` for quarter-tone sharp (i.e., "half-sharp")
-  - Combine with `b` or `#` for three-quarter-tone accidentals:
-    - `b-` for three-quarter-tone flat
-    - `#+` for three-quarter-tone sharp
-- **{Octave}**: The octave number, required. Follows scientific pitch notation (e.g., C4 = middle C).
+### 2. CLI (Batch Processing)
 
-**Examples:**
-- `C4` — C natural, octave 4
-- `Bb4` — B flat, octave 4
-- `B#5` — B sharp, octave 5
-- `E-5` — E quarter-tone flat (half-flat), octave 5
-- `F#+4` — F sharp with quarter-tone sharp (three-quarter sharp), octave 4
-- `Db-3` — D flat with quarter-tone flat (three-quarter flat), octave 3
-- `G4` — G natural, octave 4
+```bash
+npm run cli -- --input inputs/chords.json
+ls -la outputs/
+```
 
-**Notes:**
-- All chord note strings must conform to this notation, both in code and in any JSON files used for batch processing.
-- Failure to use this exact format may result in incorrect rendering or errors.
-
----
-
-## 📦 Batch JSON Formatting
-
-When using the CLI for batch processing, input data must be provided in a structured JSON file, typically located at `inputs/chords.json`. This file acts as the main container for all chord data to be processed.
-
-### Structure Requirements
-
-- The root object must contain a `"chords"` key, which is an array of chord objects.
-- Each chord object must include:
-  - `"notes"`: an array of pitch strings formatted according to the pitch notation described above.
-  - Optional `"clef"`: a string specifying the clef for that chord (e.g., `"treble"`, `"bass"`, or `"alto"`). If omitted, the CLI will auto-detect the clef based on the pitches.
-
-### Example `inputs/chords.json`
-
+**Input format** (`inputs/chords.json`):
 ```json
 {
   "chords": [
-    {
-      "notes": ["C4", "E4", "G4"],
-      "clef": "treble"
-    },
-    {
-      "notes": ["F3", "A3", "C4"],
-      "clef": "bass"
-    },
-    {
-      "notes": ["Bb4", "D5", "F5"]
-    }
+    { "notes": ["C4", "E4", "G4"], "clef": "treble" },
+    { "notes": ["F3", "A3", "C4"], "clef": "bass" },
+    { "notes": ["Bb4", "D5", "F5"] }
   ]
 }
 ```
 
-### Running the CLI
+The CLI auto-detects clef if not specified and generates SVG files to `outputs/`.
 
-1. Place your properly formatted `chords.json` file in the `inputs` directory.
-2. Run the CLI command from the project root:
+### 3. Programmatic Usage
 
-   ```bash
-   npx chord2svg-cli --input inputs/chords.json --output outputs/svg-chords/
-   ```
+```tsx
+import SVGChordRenderer from "@/components/SVGChordRenderer";
 
-3. The CLI will process each chord, auto-detect clefs if not provided, and generate SVG files in the specified output directory.
+export default function MyApp() {
+  return (
+    <SVGChordRenderer
+      notes={["C4", "E4", "G4"]}
+      clef="treble"
+      scale={1.5}
+      onSVGReady={(svg) => console.log(svg)}
+    />
+  );
+}
+```
 
-### Important Notes
+---
 
-- Ensure your JSON file is valid and encoded in UTF-8 to avoid parsing errors.
-- This formatting standard guarantees full compatibility between the web rendering engine and the CLI batch generation process.
-- Using this method, you can efficiently process hundreds of chords in a single batch run, enabling large-scale music engraving workflows with consistent output quality.
+## Pitch Notation Reference
+
+Format: `[PitchClass][Alteration][QuartertoneAlteration]{Octave}`
+
+**Examples:**
+- `C4` — C natural, octave 4
+- `Bb4` — B flat
+- `F#+4` — F sharp with quarter-tone sharp
+- `E-5` — E quarter-tone flat (half-flat)
+- `Db-3` — D flat with quarter-tone flat
+
+**Supported accidentals:**
+- Standard: `b` (flat), `#` (sharp), (natural)
+- Quarter-tones: `-` (half-flat), `+` (half-sharp)
+- Combinations: `b-` (three-quarter-flat), `#+` (three-quarter-sharp)
+
+---
+
+## Architecture
+
+Chord2SVG uses a 4-layer architecture:
+
+| Layer | Component | Purpose |
+|-------|-----------|---------|
+| **1: Config** | `src/lib/layout.ts` | 16+ constants for spacing, dimensions, thresholds |
+| **2: Algorithms** | `src/lib/checkNoteCollisions.ts`, `checkAccidentalCollisions.ts` | Collision detection and optimal positioning |
+| **3: Rendering** | `src/lib/svgRender/` | Pure SVG generation (staff, clef, noteheads, accidentals) |
+| **4: Integration** | `src/components/SVGChordRenderer.tsx`, `src/app/page.tsx`, `bin/chord2svg.ts` | Web UI, CLI, React component |
+
+### Directory Structure
+
+```
+chord2svg/
+├── bin/
+│   └── chord2svg.ts               # CLI entry point
+├── scripts/
+│   └── generatePitchTable.ts       # Maintenance utility
+├── src/
+│   ├── app/
+│   │   ├── page.tsx               # Web UI
+│   │   └── globals.css
+│   ├── components/
+│   │   └── SVGChordRenderer.tsx    # React component
+│   └── lib/
+│       ├── layout.ts              # Global configuration
+│       ├── pitchTable.json        # Pitch mappings
+│       ├── checkNoteCollisions.ts
+│       ├── checkAccidentalCollisions.ts
+│       └── svgRender/
+│           ├── renderChord.ts
+│           ├── renderStaff.ts
+│           ├── renderClef.ts
+│           └── renderNoteHead.ts
+├── inputs/
+│   └── chords.json                # Example input
+├── outputs/                       # Generated SVGs (auto-created)
+├── package.json
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+└── README.md
+```
+
+---
+
+## Configuration & Customization
+
+All rendering parameters are centralized in `src/lib/layout.ts`:
+
+- **Spacing:** `NOTE_COLLISION_OFFSET`, `ACCIDENTAL_LEFT_OFFSET`
+- **Dimensions:** `SVG_WIDTH`, `SVG_HEIGHT`, `NOTEHEAD_RX`, `NOTEHEAD_RY`
+- **Thresholds:** `CLEF_DETECT_BASS_THRESHOLD`, `CLEF_DETECT_ALTO_THRESHOLD`
+
+Adjust these constants to globally change spacing, sizes, and detection logic without modifying rendering code.
+
+---
+
+## Maintenance
+
+### Regenerate Pitch Tables
+
+If you modify accidental definitions or extend octave range:
+
+```bash
+npx ts-node -P tsconfig.cli.json scripts/generatePitchTable.ts
+```
+
+This regenerates `src/lib/pitchTable.json` with all pitch-to-step mappings.
+
+---
+
+## Testing
+
+```bash
+# Web UI test
+npm run dev
+# Modify testChordPitches in src/app/page.tsx and observe live updates
+
+# CLI test
+npm run cli -- --input inputs/chords.json
+ls -la outputs/
+
+# Linting
+npm run lint
+```
+
+---
+
+## Project Files & Purposes
+
+| File | Purpose |
+|------|---------|
+| `src/lib/checkNoteCollisions.ts` | Notehead positioning algorithm (multi-pass, 3-column model) |
+| `src/lib/checkAccidentalCollisions.ts` | Accidental placement algorithm (fanning + backfill) |
+| `src/lib/layout.ts` | Global configuration and utility functions |
+| `src/lib/pitchTable.json` | Precomputed pitch-to-step mappings |
+| `src/lib/svgRender/*` | SVG generation modules (staff, clef, noteheads, chords) |
+| `bin/chord2svg.ts` | CLI entry point for batch processing |
+| `scripts/generatePitchTable.ts` | Utility to regenerate pitch mappings |
+| `src/components/SVGChordRenderer.tsx` | React component for UI integration |
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing guidelines, and code style.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history and planned features.
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Contact & Support
+
+- **Issues & Bugs:** [GitHub Issues](https://github.com/CMGsolutions/chord2svg/issues)
+- **Questions & Discussions:** [GitHub Discussions](https://github.com/CMGsolutions/chord2svg/discussions)

@@ -40,5 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Ignore CLI output folder
+# CLI-generated output (auto-created on demand)
 outputs/
+
+# macOS system files
+.DS_Store

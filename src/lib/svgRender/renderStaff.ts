@@ -1,13 +1,13 @@
       
 
-import { STAFF_LINE_SPACING, STAFF_TOP_Y } from "@/lib/layout";
+import { STAFF_LINE_SPACING, STAFF_TOP_Y, STAFF_DEFAULT_WIDTH } from "@/lib/layout";
 
 /**
  * Render the staff as five SVG lines.
- * @param width staff width (default 120)
+ * @param width staff width (default STAFF_DEFAULT_WIDTH)
  * @returns SVG string fragment
  */
-export function renderStaffFragment(width: number = 120): string {
+export function renderStaffFragment(width: number = STAFF_DEFAULT_WIDTH): string {
   let svg = "";
   for (let line = 0; line < 5; ++line) {
     const y = STAFF_TOP_Y + line * STAFF_LINE_SPACING;
