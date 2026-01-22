@@ -1,6 +1,7 @@
 import { renderStaffFragment } from "./renderStaff";
 import { renderClefFragment } from "./renderClef";
 import { renderNoteHeadFragment } from "./renderNoteHead";
+import { SVG_WIDTH, SVG_HEIGHT } from "@/lib/layout";
 
 export interface RenderNoteEntry {
   pitch: string;
@@ -15,7 +16,7 @@ export interface RenderNoteEntry {
 export function renderChordSVG({
   clef,
   notes,
-  width = 220,  // Extract to layout
+  width = SVG_WIDTH,
 }: {
   clef: "treble" | "bass" | "alto";
   notes: RenderNoteEntry[];
@@ -37,7 +38,7 @@ export function renderChordSVG({
 
   return `
 <svg
-  viewBox="0 0 ${width} 200"
+  viewBox="0 0 ${width} ${SVG_HEIGHT}"
   xmlns="http://www.w3.org/2000/svg"
   preserveAspectRatio="xMinYMin meet"
   style="overflow:visible;"

@@ -2,6 +2,10 @@ import pitchTable from "@/lib/pitchTable.json";
 
 export const STAFF_TOP_Y = 40;        // Y position of the top staff line
 export const STAFF_LINE_SPACING = 10; // Vertical distance between staff lines
+// === SVG Dimensions ===
+export const SVG_WIDTH = 220;        // Default SVG viewBox width
+export const SVG_HEIGHT = 200;       // SVG viewBox height
+
 // === Horizontal Layout ===
 export const NOTE_BASE_X = 100;      // Default X position for noteheads
 export const NOTE_COLLISION_OFFSET = 15; // Horizontal shift when notes collide

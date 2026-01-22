@@ -7,10 +7,10 @@ import { computeAccidentalOffsets } from "@/lib/checkAccidentalCollisions";
 import { ACCIDENTAL_BASE_X, ACCIDENTAL_LEFT_OFFSET } from "@/lib/layout";
 
 // === Example test chords ===
-// const testChordPitches = ["C4", "E-4", "G4", "Bb-4", "G6", "G2"];
+const testChordPitches = ["C4", "E-4", "G4", "Bb-4", "G6", "G2"];
 // const testChordPitches = ["Gb+4", "Ab-4", "Bb-3", "Db-5"];
 // const testChordPitches = ["Bb-3", "Ab+4"];
-const testChordPitches = ["E-2", "F2", "G2", "Ab2", "A#2", "C3", "D#3", "F3", "G#3", "Bb3", "C4", "Db4", "E4", "F#4", "A4"];
+// const testChordPitches = ["E-2", "F2", "G2", "Ab2", "A#2", "C3", "D#3", "F3", "G#3", "Bb3", "C4", "Db4", "E4", "F#4", "A4"];
 // const testChordPitches = ["C5", "Bb-4", "A4", "G4", "Db-4", "D#4"];
 
 export default function Home() {
