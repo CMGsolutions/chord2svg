@@ -1,7 +1,7 @@
 {
   "name": "chord2svg",
   "version": "0.1.0",
-  "description": "Algorithmic music notation system for generating chords in staff notation as SVG",
+  "description": "Algorithmic engine for rendering chord stacks in staff notation as SVG.",
   "author": "Carlos Mauro <carlos@cmgsolutions.io>",
   "license": "MIT",
   "keywords": ["music", "notation", "svg", "chord", "engraving", "staff", "music-composition", "algorithmic"],
@@ -14,6 +14,9 @@
     "url": "https://github.com/CMGsolutions/chord2svg/issues"
   },
   "private": false,
+  "engines": {
+    "node": ">=18.18.0"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",

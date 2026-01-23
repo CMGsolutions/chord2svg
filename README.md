@@ -2,9 +2,10 @@
 
 *by Carlos Mauro — CMG Solutions*
 
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)]() [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)]()
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org/en/download)
 
-A high-efficiency, algorithmic system for generating chords in staff notation as SVG. Designed for batch music engraving, research tools, and programmatic integration without relying on heavyweight GUI-based notation software.
+A high-efficiency, algorithmic engine that renders chord stacks in staff notation as SVG. Built for batch music engraving, research tooling, and programmatic integration without heavyweight GUI notation software.
 
 ## TL;DR
 
@@ -218,7 +219,6 @@ npm run lint
 ---
 
 ## Contributing
-
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing guidelines, and code style.
 
 ## Changelog
